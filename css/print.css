@@ -1,0 +1,71 @@
+/* 
+ * Print & PDF Export Styles
+ * Optimized for A4 paper
+ */
+
+ @media print {
+    /* Hide all UI elements not relevant for the printed invoice */
+    .sidebar,
+    .topbar,
+    .toast-container,
+    .modal-overlay,
+    .btn:not(.print-visible) {
+        display: none !important;
+    }
+
+    /* Reset app container to allow normal flow */
+    .app-container,
+    .main-content,
+    .view-container {
+        height: auto !important;
+        overflow: visible !important;
+        background-color: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Ensure body is white */
+    body {
+        background-color: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    /* Page Setup */
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    /* The actual invoice container that gets printed */
+    .invoice-print-container {
+        width: 100% !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: auto;
+    }
+
+    /* Prevent page breaks inside rows */
+    .table tr, .no-page-break {
+        page-break-inside: avoid;
+    }
+
+    /* Remove colors from backgrounds if needed, though for a premium invoice we might want to keep the accent color.
+       Modern browsers have an option to print background graphics. We can force it with -webkit-print-color-adjust */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Ensure typography is crisp */
+    h1, h2, h3, h4, h5, h6, th {
+        color: black !important;
+    }
+    
+    .text-muted {
+        color: #555 !important;
+    }
+}
